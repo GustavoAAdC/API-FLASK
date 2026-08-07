@@ -1,6 +1,6 @@
 from connection import db
 
-class Produto(db.Model):
+class ProdutoModel(db.Model):
     __tablename__ = 'produtos'
 
     id = db.Column(db.Integer, primary_key=True, autoincrement=True)
@@ -13,7 +13,8 @@ class Produto(db.Model):
     fk_categoria_id = db.Column(db.Integer, db.ForeignKey("categorias.id"), nullable=False)
 
    
-    categoria = db.relationship("Categoria", back_populates='produtos')
+    categoria = db.relationship("CategoriaModel", back_populates='produtos')
+    registros = db.relationship("RegistroModel", back_populates='produto')
 
     
     

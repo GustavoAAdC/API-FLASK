@@ -1,7 +1,7 @@
 from connection import db
 from datetime import datetime
 
-class Registro(db.Model):
+class RegistroModel(db.Model):
     __tablename__ = 'registros'
 
     id = db.Column(db.Integer, primary_key=True, autoincrement=True)
@@ -13,4 +13,4 @@ class Registro(db.Model):
     fk_produto_id = db.Column(db.Integer, db.ForeignKey("produtos.id"), nullable=False)
 
     
-    produto = db.relationship("Produto", back_populates='registros')
+    produto = db.relationship("ProdutoModel", back_populates='registros')
