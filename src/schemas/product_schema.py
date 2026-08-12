@@ -1,21 +1,21 @@
 from src.models import ProdutoModel
 from src import ma
-from marshmallow import fields
-from .category_schema import CategoriaModel
+from marshmallow import fields, validate 
+from .category_schema import CategoriaSchema 
 
 
-class ProdutoSchema(ma.SQLAlchemyAutoSchema)
+class ProdutoSchema(ma.SQLAlchemyAutoSchema):
 
     nome = fields.String(
         required=True, 
         validate=validate.Length(
-            min-'3'
-            error ='O nome deve ter no minimo 3 letras'
+            min=3,
+            error='O nome deve ter no minimo 3 letras'
         )
     ) 
 
     uni_medida = fields.String(
-        required=True
+        required=True,
         validate=validate.OneOf(
             ['UN', 'KG', 'L', 'CX'],
             error='Unidade de medida invalida!'
@@ -32,8 +32,8 @@ class ProdutoSchema(ma.SQLAlchemyAutoSchema)
     )
 
     vlr_unitario = fields.Decimal(
-        required=True
-        places=2
+        required=True,
+        places=2,
         validate=validate.Range(
             min=0,
             error='O valor unitario deve ser maior ou igual a 0'
@@ -42,13 +42,14 @@ class ProdutoSchema(ma.SQLAlchemyAutoSchema)
     
 
     categoria = fields.Nested(
-        CategoriaSchema
+        CategoriaSchema,
         dump_only=True
     )
 
-    class meta:
+    class Meta:
         model = ProdutoModel
         load_instance = True 
         include_fk=True
 
 produto_schema = ProdutoSchema()
+produtos_schema = ProdutoSchema(many=True)
