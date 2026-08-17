@@ -16,7 +16,7 @@ def listar_produto_id(id):
 
 def deletar_produto(id):
     produto = ProdutoModel.query.get(id)
-    if produto
+    if produto:
         db.session.delete(produto)
         db.session.commit()
         return True
@@ -25,11 +25,11 @@ def deletar_produto(id):
 def editar_produto(id, novo_produto):
     produto = ProdutoModel.query.get(id)
     if produto:
-        produto.nome = novo_produto['nome']
-        produto.uni_medida = novo_produto['uni_medida']
-        produto.vlr_unitario = novo_produto['vlr_unitario']
-        produto.fk_categoria_id = novo_produto['fk_categoria_id']
-
+        produto.nome = novo_produto.nome
+        produto.uni_medida = novo_produto.uni_medida
+        produto.vlr_unitario = novo_produto.vlr_unitario
+        produto.fk_categoria_id = novo_produto.fk_categoria_id
+        produto.qtd_estoque = novo_produto.qtd_estoque
 
         db.session.commit()
         return produto

@@ -7,32 +7,32 @@ from src import api
 
 
 class Produtolist(Resource):
-    def get(self:)
+    def get(self):
     produtos = product_service.listar_produtos()
     if not produtos:
         return make_response (jsonify({"message":"Nehum produto cadastrado!"}), 404)
 
     return make_response(jsonify(produtos_schema.dump(produtos)), 200)
 
-    def post(self:)
-        try:
-            produto = produto_schema.load(request.get_json())
-        except ValidationError as err:
-            return make_response(jsonify(err.messages), 400) 
+    def post(self):
+    try:
+        produto = produto_schema.load(request.get_json())
+    except ValidationError as err:
+        return make_response(jsonify(err.messages), 400) 
 
-        resultado = product_service.cadastrar_produto(produto)
+    resultado = product_service.cadastrar_produto(produto)
 
-        if not resultado:
-            return make_response(jsonify({"message":"A categoria informada não existe!"}), 400)
+    if not resultado:
+        return make_response(jsonify({"message":"A categoria informada não existe!"}), 400)
 
-        return make_response(jsonify(produto_schema.dump(resultado)), 201)
+    return make_response(jsonify(produto_schema.dump(resultado)), 201)
 
 
 api.add_resource(Produtolist, '/produtos')
 
 class ProdutoResource(Resource):
 
-    def get(self, id=_produto):
+    def get(self, id_produto):
         produto = product_service.listar_produto_id(id_produto)
         if not produto:
             return make_response(jsonify({"message":"Produto não encontrado!"}), 404)

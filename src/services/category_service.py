@@ -1,4 +1,5 @@
 from ..models.category_model import CategoriaModel
+from ..models.product_model import ProdutoModel # IMPORTANTE: Para checar se a categoria está em uso
 from connection import db
 
 # 1. Cadastrar Categoria
@@ -23,7 +24,8 @@ def editar_categoria(id, nova_categoria):
     categoria = CategoriaModel.query.get(id)
     
     if categoria:
-        categoria.nome = nova_categoria['nome']
+        # CORREÇÃO: Trocado ['nome'] por .nome porque 'nova_categoria' é um objeto!
+        categoria.nome = nova_categoria.nome
         
         db.session.commit()
         return categoria
@@ -35,6 +37,13 @@ def deletar_categoria(id):
     categoria = CategoriaModel.query.get(id)
     
     if categoria:
+        # REGRA DE PROTEÇÃO: Procura se existe ALGUM produto usando esta categoria
+        produto_em_uso = ProdutoModel.query.filter_by(fk_categoria_id=id).first()
+        
+        if produto_em_uso:
+            # Se achou algum produto, lança o erro para a View avisar o usuário!
+            raise ValueError("Não é possível deletar esta categoria pois existem produtos vinculados a ela.")
+        
         db.session.delete(categoria)
         db.session.commit()
         return True

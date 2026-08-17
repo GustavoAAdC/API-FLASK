@@ -8,14 +8,14 @@ def cadastrar_registro(registro):
     if not produto:
         raise ValueError('Produto não encontrado!')
 
-    if register.tipo == 1:
+    if registro.tipo == 1:
         produto.qtd_estoque += registro.quantidade
 
     elif register.tipo == 0:
         if produto.qtd_estoque < registro.quantidade:
-            raise ValueError('Estoque insuficiente! Saldo Atual: {produto.qtd_estoque}')
+            raise ValueError(f'Estoque insuficiente! Saldo Atual: {produto.qtd_estoque}')
 
-            produto.qtd_estoque =- registro.quantidade
+            produto.qtd_estoque -= registro.quantidade
 
     registro_db = RegistroModel(tipo=registro.tipo, quantidade=registro.quantidade, fk_produto_id=registro.fk_produto_id)
 
@@ -24,11 +24,11 @@ def cadastrar_registro(registro):
 
     return registro_db
 
-def listar.registros():
+def listar_registros():
     return RegistroModel.query.all()
 
-def listar_produto_id(id):
+def listar_registro_id(id):
     return RegistroModel.query.get(id)
 
-def deletar_registro(id):
+def deletar_registro_por_produto(id):
     return RegistroModel.query.filter_by(fk_produto_id=produto_id).all()

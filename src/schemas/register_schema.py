@@ -34,3 +34,9 @@ class RegistroSchema(ma.SQLAlchemyAutoSchema):
         required=True,
         error_messages={'required': 'O ID do produto é obrigatório para registrar a movimentação!'}
     )
+
+# Usado para dar 'load' (receber 1 JSON) e 'dump' (enviar 1 Registro)
+registro_schema = RegistroSchema()
+
+# Usado apenas para dar 'dump' em listas (enviar vários Registros no GET)
+registros_schema = RegistroSchema(many=True)

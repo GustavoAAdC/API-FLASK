@@ -12,7 +12,7 @@ class UsuarioList(Resource):
         usuarios = user_service.listar_usuario()
 
         if not usuarios:
-            return make_response(jsonify({'message':'Não existem usuarios!'}), 404)
+            return make_response(jsonify({"message": "Não existem usuarios!"}), 404)
 
         return make_response(jsonify(usuarios_schema.dump(usuarios)), 200)
 
@@ -23,7 +23,7 @@ class UsuarioList(Resource):
             return err.messages, 400
 
         if user_service.listar_usuario_email(usuario.email):
-            return {"message":"Email já cadastrado!"}, 409
+            return {"message": "Email já cadastrado!"}, 409
 
         try:
             resultado = user_service.cadastrar_usuario(usuario)
@@ -32,7 +32,7 @@ class UsuarioList(Resource):
 
         except Exception as e:
             return{
-                "message":str(e)
+                "message":str(err)
             }, 400
 
 
